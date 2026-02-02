@@ -14,7 +14,8 @@ ENABLE_RAW_CLI_COMMANDS: true
 ENABLE_GEMINI_CLI: true
 ENABLE_CODEX_CLI: true
 ENABLE_CLAUDE_CODE: true
-AGENTIC_CODING_TOOLS: claude-code, codex-cli, gemini-cli
+ENABLE_OPENCODE: true
+AGENTIC_CODING_TOOLS: claude-code, codex-cli, gemini-cli, opencode
 
 ## Instructions
 
@@ -79,3 +80,12 @@ AGENTIC_CODING_TOOLS: claude-code, codex-cli, gemini-cli
   - "fork terminal use gemini to <xyz>"
   - "spin up a new terminal request <xyz> with gemini"
   - "create a new terminal to <xyz> using gemini"
+
+### OpenCode
+
+- IF: The user requests an opencode agent to execute the command AND `ENABLE_OPENCODE` is true.
+- THEN: Read and execute: `.claude/skills/fork-terminal/cookbook/opencode.md`
+- EXAMPLES:
+  - "fork terminal use opencode to <xyz>"
+  - "spin up a new terminal request <xyz> using opencode"
+  - "create a new terminal to <xyz> with opencode"
